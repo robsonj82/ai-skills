@@ -1,0 +1,226 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    🎮 CONTROLE REMOTO — COMO FUNCIONA                         ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                    CENÁRIO 1: EXECUÇÃO SÍNCRONA (Bloqueante)                  │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│   Você:                          Claude:                                      │
+│                                                                               │
+│   "Rode npm build"      ────→    ⏳ Executando...                             │
+│                                                                               │
+│   (aguardando)                   npm build rodar                              │
+│                                  completamente                               │
+│                                                                               │
+│                         ←────    ✅ Build concluído                           │
+│                                  Resultado: sucesso/falha                    │
+│                                                                               │
+│   Continua trabalhando           Continua com próxima tarefa                  │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│               CENÁRIO 2: EXECUÇÃO ASSÍNCRONA (Background/Paralelo)            │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│   Você:                          Claude:          Background:                │
+│                                                                               │
+│   "Rode npm dev             ────→    ⏳ Lançando    npm dev rodar            │
+│    em background"                   shell...      continuamente              │
+│                                                                               │
+│                          ←────    ✅ shell_id: xyz Processo rodando          │
+│                                   (retorna imediatamente)                     │
+│                                                                               │
+│   Enquanto npm roda...            Você continua   Server escutando          │
+│   - Editar arquivo               trabalhando:     em localhost:3000         │
+│   - Ler documentação             - Lançar tests                              │
+│   - Fazer outra coisa            - Compilar outro                            │
+│                                                                               │
+│   "Ver output"          ────→     Verificar      npm dev output:             │
+│                                   BashOutput     Info, logs, etc             │
+│                                   (shell_id=xyz)                              │
+│                                                                               │
+│   "Parar"               ────→     KillShell      npm dev para                │
+│                                   (shell_id=xyz) imediatamente               │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                    CENÁRIO 3: EXECUÇÃO EM PARALELO (3 Tasks)                 │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│   Você:                          Claude:                Background:           │
+│                                                                               │
+│   "Lance 3 tarefas       ────→    ⏳ Task A        Task A rodando            │
+│    em paralelo"                   ⏳ Task B        Task B rodando            │
+│                                   ⏳ Task C        Task C rodando            │
+│                                                                               │
+│                          ←────    ✅ agent_1      Tudo rodando              │
+│                                   ✅ agent_2      simultaneamente             │
+│                                   ✅ agent_3      (paralelo)                 │
+│                                                                               │
+│   Enquanto executam...            Você continua:  Tarefas executando:       │
+│   - Editar código                 - Monitorar     Task A: 40%               │
+│   - Ler output                    - Consultar     Task B: 75%               │
+│   - Fazer outra coisa               docs          Task C: 30%               │
+│                                   - Preparar                                  │
+│                                     próximas                                  │
+│                                     tarefas                                   │
+│                                                                               │
+│   "Ver progresso"       ────→     AgentOutputTool Resultado Task A:          │
+│                                   (agent_id=1)    [output completo]          │
+│                                                  Resultado Task B:           │
+│                                   AgentOutputTool [output completo]          │
+│                                   (agent_id=2)    Resultado Task C:          │
+│                                                  [output completo]           │
+│                                   AgentOutputTool                             │
+│                                   (agent_id=3)                                │
+│                                                                               │
+│   Continua com próxima fase após todos terminarem                            │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│              CENÁRIO 4: ORQUESTRAÇÃO COMPLEXA (PHASE 2 Automação)            │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│   FASE 1: Preparação (Sequencial)                                            │
+│   ┌─────────────────────────────────────────────────────────────┐            │
+│   │ 1. Validar estrutura atual                                  │            │
+│   │    bash("VALIDATE-PROJECT.sh")  → Exit code 0 OK            │            │
+│   └─────────────────────────────────────────────────────────────┘            │
+│                                  ↓                                            │
+│   FASE 2: Múltiplas tarefas (Paralelo)                                       │
+│   ┌──────────────────┬──────────────────┬──────────────────┐                 │
+│   │ TASK A (Paralelo)│ TASK B (Paralelo)│ TASK C (Paralelo)│                 │
+│   │                  │                  │                  │                 │
+│   │ Consolidar docs  │ Criar GUIDE.md   │ Criar REFERENCE │                 │
+│   │ (background)     │ (skill)          │ (background)     │                 │
+│   │ shell_id: doc123 │ agent_id: guide1 │ shell_id: ref456 │                 │
+│   └──────────────────┴──────────────────┴──────────────────┘                 │
+│                      Tudo rodando em paralelo                                │
+│                      (Você monitora)                                          │
+│                                  ↓                                            │
+│   FASE 3: Validação (Sequencial)                                             │
+│   ┌─────────────────────────────────────────────────────────────┐            │
+│   │ 2. Validar mudanças                                         │            │
+│   │    bash("VALIDATE-PROJECT.sh")  → Exit code 0 OK            │            │
+│   └─────────────────────────────────────────────────────────────┘            │
+│                                  ↓                                            │
+│   FASE 4: Reporte Final                                                      │
+│   ┌─────────────────────────────────────────────────────────────┐            │
+│   │ 3. Gerar relatório final                                    │            │
+│   │    ✅ Docs consolidados                                     │            │
+│   │    ✅ GUIDE.md criado                                       │            │
+│   │    ✅ REFERENCE.md criado                                   │            │
+│   │    ✅ Projeto válido                                        │            │
+│   └─────────────────────────────────────────────────────────────┘            │
+│                                                                               │
+│   Timeline Visual:                                                            │
+│                                                                               │
+│   Tempo: 0────10────20────30────40────50────60────70────80────90 seg        │
+│                                                                               │
+│   TASK A: [■■■■■■■■■■■■■■■■■■]  (consolidar docs)                          │
+│   TASK B:           [■■■■■■■■■]  (GUIDE.md)                                  │
+│   TASK C:     [■■■■■■■■■■]       (REFERENCE.md)                              │
+│   Validação:                              [■■■■]  (validate)                  │
+│   Reporte:                                      [■]  (final)                  │
+│                                                                               │
+│   Velocidade: 3x mais rápido que sequencial!                                │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                         FERRAMENTAS DE CONTROLE                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  1️⃣  BASH (Síncrono)          ❌ Paralelo  ✅ Espera resultado                ║
+║      bash(command="npm build")                                               ║
+║                                                                               ║
+║  2️⃣  BASH (Background)        ✅ Paralelo  ❌ Não espera                     ║
+║      bash(command="npm dev", run_in_background=true)                         ║
+║      → shell_id retornado                                                    ║
+║                                                                               ║
+║  3️⃣  BASHOUTPUT               ✅ Monitoramento sem bloqueio                   ║
+║      BashOutput(bash_id="xyz")                                               ║
+║      → Novo output desde última check                                        ║
+║                                                                               ║
+║  4️⃣  KILLSHELL                ✅ Parar execução imediatamente                ║
+║      KillShell(shell_id="xyz")                                               ║
+║      → Shell é encerrado e recurso liberado                                  ║
+║                                                                               ║
+║  5️⃣  TASK                      ✅ Lançar agentes em paralelo                  ║
+║      Task("Pesquisar", subagent_type="general-purpose")                     ║
+║      → agent_id retornado                                                    ║
+║                                                                               ║
+║  6️⃣  AGENTOUTPUT               ✅ Recuperar resultados de agentes            ║
+║      AgentOutputTool(bash_id="agent_123")                                    ║
+║      → Resultado completo do agente                                          ║
+║                                                                               ║
+║  7️⃣  SKILL                     ❌ Paralelo  ✅ Executa skill completa         ║
+║      Skill(command="brainstorming")                                          ║
+║                                                                               ║
+║  8️⃣  SLASHCOMMAND              ❌ Paralelo  ✅ Executa comando custom         ║
+║      SlashCommand(command="/deploy")                                         ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                         MATRIZ DE DECISÃO                                     │
+├───────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│ Quando usar:                                                                  │
+│                                                                               │
+│ ┌─────────────────────────────────────────────────────────────────────────┐   │
+│ │ BASH (Síncrono)                                                         │   │
+│ │ → Operação rápida (<5 seg)                                              │   │
+│ │ → Precisa de resultado para continuar                                   │   │
+│ │ → Quer output completo imediatamente                                    │   │
+│ └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+│ ┌─────────────────────────────────────────────────────────────────────────┐   │
+│ │ BASH (Background)                                                       │   │
+│ │ → Operação longa (>10 seg)                                              │   │
+│ │ → Pode rodar enquanto você faz outra coisa                              │   │
+│ │ → Quer monitorar progresso periodicamente                               │   │
+│ └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+│ ┌─────────────────────────────────────────────────────────────────────────┐   │
+│ │ TASK (Agente)                                                           │   │
+│ │ → Tarefa complexa/independente                                          │   │
+│ │ → Quer paralelismo real                                                 │   │
+│ │ → Quer que um especialista resolva isoladamente                         │   │
+│ └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+│ ┌─────────────────────────────────────────────────────────────────────────┐   │
+│ │ SKILL                                                                   │   │
+│ │ → Precisa de protocolo estruturado                                      │   │
+│ │ → Interação humana/decisões                                             │   │
+│ │ → Especialista em domínio específico                                    │   │
+│ └─────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    ESTADO ATUAL DE CONTROLE REMOTO                            ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ✅ Bash Tool (síncrono)        → OPERACIONAL                                ║
+║  ✅ Bash Tool (background)      → OPERACIONAL                                ║
+║  ✅ BashOutput Tool             → OPERACIONAL                                ║
+║  ✅ KillShell Tool              → OPERACIONAL                                ║
+║  ✅ Task Tool                   → OPERACIONAL                                ║
+║  ✅ AgentOutputTool             → OPERACIONAL                                ║
+║  ✅ Skill Tool                  → OPERACIONAL                                ║
+║  ✅ SlashCommand Tool           → OPERACIONAL                                ║
+║                                                                               ║
+║  Status Geral: 🟢 100% FUNCIONAL                                             ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝

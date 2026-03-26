@@ -1,0 +1,57 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                    🚀 QUICK START - 30 SEGUNDOS                   ║
+╚════════════════════════════════════════════════════════════════════╝
+
+NOVO PROJETO? Execute isto:
+
+   bash /Users/robsonjosesoares/Projects/public/skills/INIT-NEW-PROJECT.sh
+
+
+O QUE ACONTECE:
+   ✅ Pede nome, descrição, complexidade, stack
+   ✅ Copia tudo para novo projeto
+   ✅ Cria PROJECT-INIT.md com instruções
+   ✅ Pronto em 5 minutos!
+
+
+DEPOIS:
+   1. Leia PROJECT-INIT.md (no novo projeto)
+   2. Siga BOOTSTRAP.md PASSO 2 (Brainstorm)
+   3. Continue nos próximos passos
+   4. Em ~2 horas terá projeto 100% documentado
+
+
+OS 6 PASSOS:
+   1. Copiar          (2-5 min)      ← Script faz
+   2. Brainstorm      (30-60 min)    ← Ativa skill
+   3. Decidir         (5 min)        ← Escolhe estructura
+   4. Gerar PRD       (20-30 min)    ← Ativa skill
+   5. Planejar        (30-45 min)    ← Ativa skill
+   6. Executar        (ongoing)      ← Você desenvolve
+
+
+ARQUIVOS-CHAVE:
+   BOOTSTRAP.md               ← Guia dos 6 passos (detalhado)
+   INIT-NEW-PROJECT.sh        ← Script automático
+   COMO-USAR-COMO-TEMPLATE.md ← Como funciona o sistema
+   FINAL-SUMMARY.txt          ← Explicação completa
+
+
+LOCAIS:
+   Template:    /Users/robsonjosesoares/Projects/public/skills/
+   Claude:      /skills/claude-skills/ (19 skills)
+   Antigravity: /skills/antigravity-skills/ (40 skills + 20 agentes)
+
+
+DÚVIDA? Leia:
+   • README.md (visão geral)
+   • BOOTSTRAP.md (passo a passo)
+   • FINAL-SUMMARY.txt (sistema completo)
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    EXECUTE AGORA!                                 ║
+║                                                                    ║
+║  bash /Users/robsonjosesoares/Projects/public/skills/            ║
+║      INIT-NEW-PROJECT.sh                                          ║
+╚════════════════════════════════════════════════════════════════════╝
